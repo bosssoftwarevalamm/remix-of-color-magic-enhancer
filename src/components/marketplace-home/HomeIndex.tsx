@@ -3593,11 +3593,11 @@ const DemoCard = memo(({ demo, index, isFavorite, onToggleFavorite }: {
             <div className="flex items-center gap-2 mb-3 text-[12px] flex-wrap">
               <span className="flex items-center gap-1 text-gray-300">
                 <Star className="h-3.5 w-3.5" />
-                Rating and reviews not listed
+                Rating —
               </span>
               <span className="h-4 w-px bg-white/15" />
               <span className="flex items-center gap-1 text-gray-300">
-                <ShoppingCart className="h-3.5 w-3.5" /> Sales not listed
+                <ShoppingCart className="h-3.5 w-3.5" /> Sales —
               </span>
             </div>
 
@@ -3649,10 +3649,10 @@ const DemoCard = memo(({ demo, index, isFavorite, onToggleFavorite }: {
             {/* Deployment · Version · Updated · Support */}
             <div className="grid grid-cols-4 mb-3 rounded-lg border border-white/10 bg-white/[0.03] py-2 divide-x divide-white/10">
               {[
-                { I: Layers, l: "Deployment", v: "Not listed" },
-                { I: Database, l: "Version", v: "Not listed" },
-                { I: Calendar, l: "Last Updated", v: "Not listed" },
-                { I: Headphones, l: "Support", v: "Not listed" },
+                { I: Layers, l: "Deployment", v: "—" },
+                { I: Database, l: "Version", v: "—" },
+                { I: Calendar, l: "Last Updated", v: "—" },
+                { I: Headphones, l: "Support", v: "—" },
               ].map(({ I, l, v }) => (
                 <div key={l} className="flex flex-col items-center text-center px-1">
                   <I className="h-3.5 w-3.5 text-gray-200 mb-0.5" />
@@ -3724,7 +3724,7 @@ const DemoCard = memo(({ demo, index, isFavorite, onToggleFavorite }: {
                 <p className="text-gray-400 text-[10px]">Demo</p>
               </div>
               <div className="text-center">
-                <p className="text-purple-400 text-base font-bold">Not listed</p>
+                <p className="text-purple-400 text-base font-bold">—</p>
                 <p className="text-gray-400 text-[10px]">Delivery</p>
               </div>
               <div className="text-center flex flex-col items-center">
