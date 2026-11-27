@@ -3521,59 +3521,46 @@ const DemoCard = memo(({ demo, index, isFavorite, onToggleFavorite }: {
       <Card className="sv-card group h-full overflow-hidden border-cyan-500/20 bg-gradient-to-br from-[#1a2d4a] to-[#0d1e36]">
         <CardContent className="p-0 flex flex-col h-full">
           {/* Header with gradient */}
-          <div className={`sv-card-head bg-gradient-to-r ${demo.color} p-4 relative overflow-hidden`}>
+          <div className={`sv-card-head bg-gradient-to-r ${demo.color} p-3 relative overflow-hidden`}>
             <div className="flex justify-between items-start relative z-10">
-              <div className="sv-card-icon rounded-xl bg-white/20 p-3">
-                <Icon className="h-8 w-8 text-white" />
+              <div className="sv-card-icon rounded-xl bg-white/20 p-2.5">
+                <Icon className="h-7 w-7 text-white" />
               </div>
-              <div className="flex gap-1.5 items-center flex-wrap justify-end">
+              <div className="sv-card-quick flex gap-2 items-center">
+                <button
+                  data-no-3d
+                  aria-label={isFavorite ? "Remove from favorites" : "Add to favorites"}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onToggleFavorite();
+                    toast.success(isFavorite ? 'Removed from favorites' : 'Added to favorites!');
+                  }}
+                  className="sv-icon-btn"
+                >
+                  <Heart className={`h-4 w-4 ${isFavorite ? 'fill-red-500 text-red-500' : 'text-white'}`} />
+                </button>
+                <a
+                  href={demo.url}
+                  onClick={(e) => e.stopPropagation()}
+                  aria-label={`Preview ${demo.name}`}
+                  className="sv-icon-btn"
+                >
+                  <Eye className="h-4 w-4 text-white" />
+                </a>
+              </div>
+            </div>
+            <div className="relative z-10 mt-2 flex gap-1.5 items-center flex-wrap">
                 <Badge className="sv-card-id bg-black/25 text-white border border-white/30 text-[10px] font-semibold">
                   ID: SV-{demo.masterCategory.slice(0, 3).toUpperCase()}-{String(index + 1).padStart(3, "0")}
                 </Badge>
                 <Badge className="bg-emerald-700/90 text-white border border-emerald-300/50 text-[10px] font-semibold flex items-center gap-1">
                   <BadgeCheck className="h-3 w-3" /> Verified by Software Vala™
                 </Badge>
-                {demo.status === "COMING_SOON" && (
-                  <Badge className="bg-yellow-500/90 text-black font-bold text-xs animate-pulse">
-                    COMING SOON
-                  </Badge>
-                )}
-                {demo.status === "ACTIVE" && (
-                  <Badge className="bg-emerald-500/90 text-white font-bold text-xs flex items-center gap-1">
-                    <span className="sv-live-dot" />
-                    LIVE DEMO
-                  </Badge>
-                )}
-              </div>
-            </div>
-
-            {/* Quick action buttons on hover */}
-            <div className="sv-card-quick absolute bottom-2 right-2 flex gap-2">
-              <button
-                data-no-3d
-                aria-label={isFavorite ? "Remove from favorites" : "Add to favorites"}
-                onClick={(e) => {
-                  e.stopPropagation();
-                  onToggleFavorite();
-                  toast.success(isFavorite ? 'Removed from favorites' : 'Added to favorites!');
-                }}
-                className="sv-icon-btn"
-              >
-                <Heart className={`h-4 w-4 ${isFavorite ? 'fill-red-500 text-red-500' : 'text-white'}`} />
-              </button>
-              <a
-                href={demo.url}
-                onClick={(e) => e.stopPropagation()}
-                aria-label={`Preview ${demo.name}`}
-                className="sv-icon-btn"
-              >
-                <Eye className="h-4 w-4 text-white" />
-              </a>
             </div>
           </div>
 
           {/* Content */}
-          <div className="p-5 flex-1 flex flex-col">
+          <div className="sv-card-body p-4 flex-1 flex flex-col">
             <div className="flex items-start justify-between mb-1">
               <h3 className="text-[17px] font-extrabold tracking-[-0.01em] text-white leading-snug">{demo.name}</h3>
               {demo.status === "ACTIVE" && (
@@ -3587,10 +3574,10 @@ const DemoCard = memo(({ demo, index, isFavorite, onToggleFavorite }: {
               <ChevronRight className="h-3 w-3 opacity-70" />
               <span className="normal-case tracking-normal font-medium text-cyan-200/90">{demo.category}</span>
             </p>
-            <p className="text-gray-400 text-[13px] leading-relaxed mb-3 line-clamp-2">{demo.description}</p>
+            <p className="text-gray-400 text-[13px] leading-relaxed mb-2 line-clamp-2">{demo.description}</p>
 
             {/* Only show verified marketplace metrics; this catalog has no rating or sales fields yet. */}
-            <div className="flex items-center gap-2 mb-3 text-[12px] flex-wrap">
+            <div className="flex items-center gap-2 mb-2 text-[12px] flex-wrap">
               <span className="flex items-center gap-1 text-gray-300">
                 <Star className="h-3.5 w-3.5" />
                 Rating —
@@ -3602,7 +3589,7 @@ const DemoCard = memo(({ demo, index, isFavorite, onToggleFavorite }: {
             </div>
 
             {/* Delivery platforms */}
-            <div className="grid grid-cols-2 gap-1.5 mb-3">
+            <div className="grid grid-cols-2 gap-1.5 mb-2">
               {[
                 { I: Code2, l: "Source Code" },
                 { I: Monitor, l: "Web App" },
@@ -3616,7 +3603,7 @@ const DemoCard = memo(({ demo, index, isFavorite, onToggleFavorite }: {
             </div>
 
             {/* Interactive Tabs */}
-            <div className="mb-3">
+            <div className="mb-2">
               <div className="flex gap-1 mb-2">
                 <button
                   data-no-3d
@@ -3634,7 +3621,7 @@ const DemoCard = memo(({ demo, index, isFavorite, onToggleFavorite }: {
                 </button>
               </div>
 
-              <div className="min-h-[52px] sv-fade-swap rounded-lg border border-white/10 bg-white/[0.03] p-2.5" key={activeTab}>
+              <div className="min-h-[48px] sv-fade-swap rounded-lg border border-white/10 bg-white/[0.03] p-2" key={activeTab}>
                 <ul className="grid grid-cols-2 gap-x-3 gap-y-1.5">
                   {(activeTab === 'features' ? demo.features : [...demo.frontend, ...demo.backend]).map((item) => (
                     <li key={item} className="flex items-center gap-1.5 text-[11.5px] text-gray-200">
@@ -3647,7 +3634,7 @@ const DemoCard = memo(({ demo, index, isFavorite, onToggleFavorite }: {
             </div>
 
             {/* Deployment · Version · Updated · Support */}
-            <div className="grid grid-cols-4 mb-3 rounded-lg border border-white/10 bg-white/[0.03] py-2 divide-x divide-white/10">
+            <div className="grid grid-cols-4 mb-2 rounded-lg border border-white/10 bg-white/[0.03] py-1.5 divide-x divide-white/10">
               {[
                 { I: Layers, l: "Deployment", v: "—" },
                 { I: Database, l: "Version", v: "—" },
@@ -3663,10 +3650,10 @@ const DemoCard = memo(({ demo, index, isFavorite, onToggleFavorite }: {
             </div>
 
             {/* Price — one fixed lifetime price across the whole ecosystem */}
-            <div className="mb-4">
+            <div className="mb-3">
               <div className="flex items-baseline gap-2">
                 <span className="text-gray-500 line-through text-[13px]">{LIFETIME_MRP}</span>
-                <span className="sv-price text-emerald-300 font-black text-[22px] tracking-[-0.02em]">
+                <span className="sv-price text-emerald-300 font-black text-[20px]">
                   {LIFETIME_PRICE}
                 </span>
                 <Badge className="bg-red-500/20 text-red-300 border-red-500/30 text-[10px] font-bold">
@@ -3714,7 +3701,7 @@ const DemoCard = memo(({ demo, index, isFavorite, onToggleFavorite }: {
             </div>
             
             {/* Quick stats */}
-            <div className="sv-card-stats mt-3 rounded-lg border border-white/10 bg-white/[0.03] py-2 grid grid-cols-4 divide-x divide-white/10">
+            <div className="sv-card-stats mt-2 rounded-lg border border-white/10 bg-white/[0.03] py-1.5 grid grid-cols-4 divide-x divide-white/10">
               <div className="text-center">
                 <p className="text-cyan-400 text-base font-bold">{demo.features.length}</p>
                 <p className="text-gray-400 text-[10px]">Features</p>

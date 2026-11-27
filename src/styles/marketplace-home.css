@@ -451,6 +451,7 @@
 }
 .mpc-home .sv-icon-btn:hover { transform: scale(1.08); background-color: rgba(255, 255, 255, 0.2); }
 .mpc-home .sv-icon-btn:active { transform: scale(0.94); }
+.mpc-home .sv-card .sv-btn { height: 38px; border-radius: 10px; }
 
 /* ================================================================== */
 /* Premium product cards                                              */
@@ -504,6 +505,10 @@
 .mpc-home .sv-card-quick { opacity: 0; transform: translate3d(0, 8px, 0); transition: opacity 240ms ease, transform 240ms cubic-bezier(0.22, 1, 0.36, 1); }
 .mpc-home .sv-card:hover .sv-card-quick,
 .mpc-home .sv-card:focus-within .sv-card-quick { opacity: 1; transform: translate3d(0, 0, 0); }
+
+@media (hover: none) {
+  .mpc-home .sv-card-quick { opacity: 1; transform: none; }
+}
 
 .mpc-home .sv-card-stats { opacity: 1; transition: opacity 260ms ease; }
 .mpc-home .sv-card:hover .sv-card-stats { opacity: 1; }

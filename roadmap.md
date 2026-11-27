@@ -11,3 +11,4 @@
 - [x] Store share click counts per platform + Super Admin Share Stats page
 - [x] SEO-friendly product share links (title, description, Open Graph image)
 - [x] Share button on /super-admin pages, /star/author and all 11 star dashboards
+- [x] Compare the marketplace card layout with the latest uploaded reference and finish badge-overlap/card-size adjustments
