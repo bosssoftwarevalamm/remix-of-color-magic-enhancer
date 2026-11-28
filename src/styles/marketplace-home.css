@@ -230,19 +230,46 @@
 /* ================================================================== */
 /* Premium button system                                              */
 /* ================================================================== */
-.mpc-home .sv-product-actions > a { min-width: 0; }
+.mpc-home .sv-product-actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 38px;
+  align-items: stretch;
+  gap: 8px;
+  width: 100%;
+}
+.mpc-home .sv-product-actions > a {
+  display: flex;
+  min-width: 0;
+}
+.mpc-home .sv-product-actions > a > .sv-btn,
+.mpc-home .sv-product-actions > .sv-btn {
+  width: 100%;
+  min-width: 0;
+}
 .mpc-home .sv-product-actions .sv-btn {
+  height: 38px;
   padding-inline: 8px;
   gap: 5px;
+  border-radius: 10px;
   font-size: 12px;
   letter-spacing: 0;
+  white-space: nowrap;
 }
 .mpc-home .sv-product-actions .sv-btn svg { margin-right: 0; width: 14px; height: 14px; }
 .mpc-home .sv-product-actions .sv-product-share {
   width: 38px;
   min-width: 38px;
-  flex: 0 0 38px;
+  height: 38px;
+  aspect-ratio: 1;
+  justify-self: end;
   padding: 0;
+}
+.mpc-home .sv-product-actions .sv-btn:not([disabled]):focus-visible {
+  z-index: 1;
+  outline: 2px solid color-mix(in oklab, var(--sv-btn-glow, currentColor) 72%, currentColor);
+  outline-offset: 3px;
+  transform: translate3d(0, -2px, 0);
+  filter: saturate(1.08) brightness(1.06);
 }
 .sv-share-menu {
   background: var(--share-surface);
@@ -451,7 +478,6 @@
 }
 .mpc-home .sv-icon-btn:hover { transform: scale(1.08); background-color: rgba(255, 255, 255, 0.2); }
 .mpc-home .sv-icon-btn:active { transform: scale(0.94); }
-.mpc-home .sv-card .sv-btn { height: 38px; border-radius: 10px; }
 
 /* ================================================================== */
 /* Premium product cards                                              */

@@ -3666,7 +3666,7 @@ const DemoCard = memo(({ demo, index, isFavorite, onToggleFavorite }: {
             </div>
 
             {/* Enhanced Actions */}
-            <div className="sv-product-actions flex gap-2 mt-auto">
+            <div className="sv-product-actions mt-auto">
               {demo.status === "ACTIVE" ? (
                 <>
                   <a href={demo.url} className="flex-1">
