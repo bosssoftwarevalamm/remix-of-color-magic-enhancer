@@ -3586,17 +3586,21 @@ const DemoCard = memo(({ demo, index, isFavorite, onToggleFavorite }: {
               <span className="flex items-center gap-1 text-gray-300">
                 <ShoppingCart className="h-3.5 w-3.5" /> Sales —
               </span>
+              <span className="h-4 w-px bg-white/15" />
+              <span className="inline-flex items-center gap-1 rounded-full border border-rose-400/40 bg-rose-500/10 px-2 py-0.5 text-rose-200">
+                <Flame className="h-3.5 w-3.5 text-orange-400" /> Trending
+              </span>
             </div>
 
             {/* Delivery platforms */}
-            <div className="grid grid-cols-2 gap-1.5 mb-2">
+            <div className="grid grid-cols-4 gap-1 mb-2">
               {[
                 { I: Code2, l: "Source Code" },
                 { I: Monitor, l: "Web App" },
-                { I: Smartphone, l: "Android (APK)" },
+                { I: Smartphone, l: "Android / iOS" },
                 { I: LayoutGrid, l: "Windows" },
               ].map(({ I, l }) => (
-                <span key={l} className="flex items-center justify-center gap-1 rounded-md border border-white/15 bg-white/5 px-1.5 py-1 text-[10.5px] font-medium text-gray-200 whitespace-nowrap">
+                <span key={l} className="flex min-w-0 items-center justify-center gap-0.5 rounded-md border border-white/15 bg-white/5 px-1 py-1 text-[9px] font-medium text-gray-200 whitespace-nowrap">
                   <I className="h-3 w-3 shrink-0" /> {l}
                 </span>
               ))}
