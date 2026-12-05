@@ -3446,9 +3446,7 @@ const Index = () => {
             masterCategories.slice(1).map(masterCat => {
               const categoryDemos = filteredDemos.filter(d => d.masterCategory === masterCat);
               if (categoryDemos.length === 0) return null;
-              const rowDemos = searchQuery
-                ? categoryDemos
-                : (buildRow(masterCat, categoryDemos) as Demo[]);
+              const rowDemos = buildRow(masterCat, categoryDemos) as Demo[];
 
               return (
                 <CategoryRow key={masterCat} title={masterCat} count={rowDemos.length}>
@@ -3467,7 +3465,7 @@ const Index = () => {
             })
           ) : (
             <CategoryRow title={activeCategory} count={filteredDemos.length}>
-              {(searchQuery ? filteredDemos : (buildRow(activeCategory, filteredDemos) as Demo[])).map((demo, index) => (
+              {(buildRow(activeCategory, filteredDemos) as Demo[]).map((demo, index) => (
                 <div key={demo.id} className="w-[300px] flex-none snap-start sm:w-[330px]">
                   <DemoCard
                     demo={demo}
